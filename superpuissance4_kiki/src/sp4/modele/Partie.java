@@ -1,14 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sp4.modele;
 
-/**
- *
- * @author iyanarekiki
- */
 public class Partie {
+
     private final Joueur[] joueurs;
     private final PlateauDeJeu plateau;
     private Joueur joueurCourant;
@@ -16,6 +9,7 @@ public class Partie {
     public Partie(Joueur joueur1, Joueur joueur2) {
         this.joueurs = new Joueur[]{joueur1, joueur2};
         this.plateau = new PlateauDeJeu();
+        this.plateau.placerTrousNoirsAleatoires(4);
         this.joueurCourant = joueur1;
     }
 
@@ -48,6 +42,13 @@ public class Partie {
             joueurCourant.ajouterJeton(jeton);
             return false;
         }
+        int lignePosee = plateau.trouverLigneDisponible(colonne) - 1;
+        if (lignePosee >= 0) {
+            CelluleDeGrille cellule = plateau.getCellule(lignePosee, colonne);
+            if (cellule != null && cellule.aTrouNoir()) {
+                cellule.activerTrouNoir();
+            }
+        }
         if (!aUnVainqueur()) {
             changerJoueurCourant();
         }
@@ -66,5 +67,4 @@ public class Partie {
         }
         return null;
     }
-    
 }
