@@ -1,26 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sp4.modele;
+
 import java.util.ArrayList;
-/**
- *
- * @author iyanarekiki
- */
-public class Joueur {private final String nom;
+import java.util.List;
+
+public class Joueur {
+
+    private final String nom;
     private final String couleur;
-    private final ArrayList<Jeton> reserve;
+    private final List<Jeton> reserveJetons;
     private int nombreDesintegrateurs;
 
     public Joueur(String nom, String couleur) {
         this.nom = nom;
         this.couleur = couleur;
-        this.reserve = new ArrayList<>();
+        this.reserveJetons = new ArrayList<>();
         this.nombreDesintegrateurs = 0;
-
-        for (int i = 0; i < 24; i++) {
-            this.reserve.add(new Jeton(couleur));
+        for (int i = 0; i < 21; i++) {
+            this.reserveJetons.add(new Jeton(couleur));
         }
     }
 
@@ -33,29 +29,28 @@ public class Joueur {private final String nom;
     }
 
     public int getNombreJetonsRestants() {
-        return reserve.size();
+        return reserveJetons.size();
+    }
+
+    public Jeton retirerJeton() {
+        if (reserveJetons.isEmpty()) {
+            return null;
+        }
+        return reserveJetons.remove(reserveJetons.size() - 1);
+    }
+
+    public void ajouterJeton(Jeton jeton) {
+        if (jeton != null) {
+            reserveJetons.add(jeton);
+        }
     }
 
     public int getNombreDesintegrateurs() {
         return nombreDesintegrateurs;
     }
 
-    public boolean ajouterJeton(Jeton jeton) {
-        if (jeton == null) {
-            return false;
-        }
-        return reserve.add(jeton);
-    }
-
-    public Jeton retirerJeton() {
-        if (reserve.isEmpty()) {
-            return null;
-        }
-        return reserve.remove(reserve.size() - 1);
-    }
-
-    public void obtenirDesintegrateur() {
-        nombreDesintegrateurs++;
+    public void ajouterDesintegrateur() {
+        this.nombreDesintegrateurs++;
     }
 
     public boolean utiliserDesintegrateur() {
@@ -65,5 +60,4 @@ public class Joueur {private final String nom;
         nombreDesintegrateurs--;
         return true;
     }
-    
 }
