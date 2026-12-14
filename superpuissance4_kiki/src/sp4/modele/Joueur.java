@@ -1,5 +1,8 @@
 package sp4.modele;
-
+/**
+ *
+ * @author iyanarekiki
+ */
 import java.util.ArrayList;
 import java.util.List;
 

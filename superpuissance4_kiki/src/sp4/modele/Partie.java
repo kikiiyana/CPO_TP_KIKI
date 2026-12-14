@@ -1,5 +1,8 @@
 package sp4.modele;
-
+/**
+ *
+ * @author iyanarekiki
+ */
 public class Partie {
 
     private final Joueur[] joueurs;

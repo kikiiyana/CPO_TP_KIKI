@@ -1,5 +1,8 @@
 package sp4.ihm;
-
+/**
+ *
+ * @author iyanarekiki
+ */
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
