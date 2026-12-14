@@ -17,14 +17,28 @@ import sp4.modele.PlateauDeJeu;
 
 public class FenetreJeu extends JFrame {
 
-    private final Partie partie;
+    private final String nomJoueur1;
+    private final String couleurJoueur1;
+    private final String nomJoueur2;
+    private final String couleurJoueur2;
+
+    private Partie partie;
     private final JLabel labelTour;
     private final JButton boutonDesintegrateur;
+    private final JButton boutonNouvellePartie;
     private final JButton[][] boutonsGrille;
     private boolean modeDesintegrateurActif;
 
     public FenetreJeu(Joueur joueur1, Joueur joueur2) {
-        this.partie = new Partie(joueur1, joueur2);
+        this.nomJoueur1 = joueur1.getNom();
+        this.couleurJoueur1 = joueur1.getCouleur();
+        this.nomJoueur2 = joueur2.getNom();
+        this.couleurJoueur2 = joueur2.getCouleur();
+
+        this.partie = new Partie(
+                new Joueur(nomJoueur1, couleurJoueur1),
+                new Joueur(nomJoueur2, couleurJoueur2)
+        );
         this.boutonsGrille = new JButton[PlateauDeJeu.NB_LIGNES][PlateauDeJeu.NB_COLONNES];
         this.modeDesintegrateurActif = false;
 
@@ -42,6 +56,11 @@ public class FenetreJeu extends JFrame {
         boutonDesintegrateur = new JButton("Utiliser un désintégrateur");
         boutonDesintegrateur.addActionListener(e -> basculerModeDesintegrateur());
         panneauActions.add(boutonDesintegrateur);
+
+        boutonNouvellePartie = new JButton("Nouvelle partie");
+        boutonNouvellePartie.addActionListener(e -> demarrerNouvellePartie());
+        panneauActions.add(boutonNouvellePartie);
+
         bandeauHaut.add(panneauActions, BorderLayout.SOUTH);
 
         add(bandeauHaut, BorderLayout.NORTH);
@@ -65,6 +84,20 @@ public class FenetreJeu extends JFrame {
         }
 
         add(panneauGrille, BorderLayout.CENTER);
+        mettreAJourAffichage();
+    }
+
+    private void demarrerNouvellePartie() {
+        Joueur j1 = new Joueur(nomJoueur1, couleurJoueur1);
+        Joueur j2 = new Joueur(nomJoueur2, couleurJoueur2);
+        this.partie = new Partie(j1, j2);
+        this.modeDesintegrateurActif = false;
+
+        for (int ligne = 0; ligne < PlateauDeJeu.NB_LIGNES; ligne++) {
+            for (int colonne = 0; colonne < PlateauDeJeu.NB_COLONNES; colonne++) {
+                boutonsGrille[ligne][colonne].setEnabled(true);
+            }
+        }
         mettreAJourAffichage();
     }
 
