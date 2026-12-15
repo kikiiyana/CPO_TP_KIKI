@@ -32,4 +32,4 @@ Deux joueurs s'affrontent sur une grille de 6 lignes par 7 colonnes avec des rè
 - [ ] Jalon 6 : Interface graphique Swing
 ```[cite: 7, 21, 23, 24, 26, 31, 73]
 
-Enregistre le fichier (`Cmd + S`), et dis-moi dès que c'est fait pour qu'on passe à l'initialisation Git et à ton premier fichier Java (`Jeton.java`) !
+
